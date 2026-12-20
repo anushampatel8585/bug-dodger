@@ -1,0 +1,11 @@
+{
+  "name": "bug-dodger",
+  "version": "1.0.0",
+  "description": "A tiny arcade game: catch commits, dodge bugs, grab coffee. Zero dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "start": "node scripts/serve.js"
+  },
+  "license": "MIT"
+}

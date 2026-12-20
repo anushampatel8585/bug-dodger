@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Dodger</title>
+  <meta name="description" content="A tiny arcade game: catch commits, dodge bugs, grab coffee.">
+  <style>
+    html, body { margin: 0; height: 100%; background: #010409; color: #e6edf3; font-family: system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    canvas { max-height: 92vh; max-width: 100vw; aspect-ratio: 3 / 4; border: 1px solid #30363d; touch-action: none; }
+    p { margin: 0; font-size: 13px; color: #8b949e; }
+    a { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="Bug Dodger game canvas"></canvas>
+  <p><a href="https://github.com/anushampatel8585/bug-dodger">Source on GitHub</a></p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
