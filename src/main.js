@@ -1,5 +1,7 @@
 import { WIDTH, HEIGHT, PLAYER, createState, start, update, COFFEE_SECONDS } from './game.js';
 import { loadHighScore, saveHighScore } from './storage.js';
+import { createAudio } from './audio.js';
+import { snapshot, diffEvents } from './events.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -7,6 +9,7 @@ canvas.width = WIDTH;
 canvas.height = HEIGHT;
 
 const state = createState();
+const audio = createAudio();
 let best = loadHighScore();
 const keys = new Set();
 let pointerX = null;
@@ -29,6 +32,7 @@ function begin() {
 window.addEventListener('keydown', (e) => {
   if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
   keys.add(e.key);
+  if (e.key === 'm' || e.key === 'M') audio.toggleMute();
   if ((e.key === ' ' || e.key === 'Enter') && state.status !== 'playing') begin();
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key));
@@ -76,6 +80,7 @@ function render() {
 
   drawText(`Commits: ${state.score}`, 12, 26);
   drawText(`Best: ${Math.max(best, state.score)}`, WIDTH / 2, 26, 18, 'center', '#8b949e');
+  drawText(audio.isMuted() ? 'Muted (M)' : 'Sound on (M)', 12, HEIGHT - 12, 12, 'left', '#8b949e');
   drawText(`Lv ${state.level}  ${'♥'.repeat(state.lives)}`, WIDTH - 12, 26, 18, 'right');
   if (state.slowTimer > 0) {
     drawText(`Coffee ${state.slowTimer.toFixed(1)}s / ${COFFEE_SECONDS}s`, WIDTH / 2, 50, 14, 'center', '#d29922');
@@ -102,7 +107,9 @@ let wasPlaying = false;
 function frame(now) {
   const dt = (now - last) / 1000;
   last = now;
+  const before = snapshot(state);
   update(state, dt, { dir: direction() });
+  for (const name of diffEvents(before, snapshot(state))) audio.play(name);
   if (wasPlaying && state.status === 'over') best = saveHighScore(state.score);
   wasPlaying = state.status === 'playing';
   render();

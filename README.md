@@ -14,7 +14,7 @@ A tiny arcade game built with vanilla JavaScript and the Canvas API. Catch **com
 
 Every 100 points raises the level: items fall faster and spawn more often. Your best score is saved in the browser.
 
-**Controls:** `←` `→` or `A` `D`, or drag / tap on touch screens. `Space` or `Enter` to start.
+**Controls:** `←` `→` or `A` `D`, or drag / tap on touch screens. `Space` or `Enter` to start, `M` to mute.
 
 ## Run locally
 
@@ -39,6 +39,8 @@ npm test       # runs the unit tests
 ```
 src/game.js      game rules and state (pure, tested)
 src/storage.js   high-score persistence
+src/audio.js     synthesized Web Audio sound effects (no asset files)
+src/events.js    pure diff of game state into sound events (tested)
 src/main.js      canvas rendering and input
 test/            unit tests
 scripts/serve.js tiny static dev server
@@ -46,7 +48,7 @@ scripts/serve.js tiny static dev server
 
 ## Ideas for extending it
 
-Good practice projects: add sound with the Web Audio API, a global leaderboard behind a small API, new item types, or a TypeScript migration.
+Good practice projects: a global leaderboard behind a small API, new item types, or a TypeScript migration.
 
 ## License
 
